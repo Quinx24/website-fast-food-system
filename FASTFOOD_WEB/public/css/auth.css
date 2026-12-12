@@ -71,5 +71,6 @@
 .error {
     color: red;
     font-size: 13px;
-    margin: 5px 0;
+    margin: 5px 10px;
+    text-align: left;
 }

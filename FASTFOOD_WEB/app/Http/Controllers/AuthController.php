@@ -49,7 +49,7 @@ class AuthController extends Controller
         'DiaChi' => ['required'],
         ], [
             'required' => 'Vui lòng nhập đầy đủ thông tin.',
-            'name.regex' => 'Vui lòng chỉ nhập chữ cái vào trường họ tên.',
+            'name.regex' => 'Vui lòng nhập họ tên hợp lệ.',
             'phone.regex' => 'Vui lòng nhập số điện thoại hợp lệ.',
             'email.email' => 'Vui lòng nhập đúng định dạng email.',
             'email.unique' => 'Email đã được sử dụng. Vui lòng nhập email khác.',
