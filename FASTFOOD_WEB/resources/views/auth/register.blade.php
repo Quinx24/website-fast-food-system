@@ -83,10 +83,12 @@
                 Đăng ký
             </button>
 
+            <p class="auth-links">
+                Đã có tài khoản?
+                <a href="{{ route('login') }}">Đăng nhập ngay</a>
+            </p>
         </form>
-
     </div>
-
 </div>
 
 @endsection

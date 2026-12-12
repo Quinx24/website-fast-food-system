@@ -23,7 +23,6 @@
 }
 
 .register-card input {
-    font-family: 'Lobster', cursive;
     width: 100%;
     padding: 12px 15px;
     margin: 10px 0;
@@ -35,9 +34,9 @@
     color: #ff8c00;
 }
 
-
 .register-card input::placeholder {
-    color: orange;
+    font-size: 14px;
+    color: #bbbbbb;
 }
 
 .auth-button {
