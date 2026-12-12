@@ -46,7 +46,8 @@ class AuthController extends Controller
         'email' => ['required', 'email', 'unique:taikhoan,Email'],
         'password' => ['required', 'min:6'],
         'NgaySinh' => ['required'],
-        'DiaChi' => ['required']
+        'DiaChi' => ['required'],
+        
         ]);
 
         // lưu tài khoản
