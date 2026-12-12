@@ -47,7 +47,13 @@ class AuthController extends Controller
         'password' => ['required', 'min:6'],
         'NgaySinh' => ['required'],
         'DiaChi' => ['required'],
-        
+        ], [
+            'required' => 'Vui lòng nhập đầy đủ thông tin.',
+            'name.regex' => 'Vui lòng chỉ nhập chữ cái vào trường họ tên.',
+            'phone.regex' => 'Vui lòng nhập số điện thoại hợp lệ.',
+            'email.email' => 'Vui lòng nhập đúng định dạng email.',
+            'email.unique' => 'Email đã được sử dụng. Vui lòng nhập email khác.',
+            'password.min' => 'Mật khẩu phải có ít nhất 6 ký tự.',
         ]);
 
         // lưu tài khoản
