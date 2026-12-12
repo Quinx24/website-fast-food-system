@@ -8,6 +8,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\AuthController;
 
 
 View::composer('*', function ($view) {
@@ -41,28 +42,7 @@ View::composer('*', function ($view) {
 
 /* ================= HOME ================= */
 
-Route::get('/', function (Request $request) {
-
-    $category = $request->category ?? 'all';
-
-    $categories = DB::table('danhmucsanpham')->get();
-
-    $query = DB::table('sanpham')
-        ->where('TrangThai', 1);
-
-    if ($category != 'all') {
-
-        $query->where('DanhMucSanPhamID', $category);
-    }
-
-    $products = $query->get();
-
-    return view('home', compact(
-        'products',
-        'categories',
-        'category'
-    ));
-});
+Route::get('/', [ProductController::class, 'catalog']);
 
 
 /* ================= PRODUCT DETAIL ================= */
@@ -121,39 +101,7 @@ Route::get('/login', function () {
 })->name('login');
 
 
-Route::post('/login', function (Request $request) {
-
-    $user = DB::table('taikhoan')
-        ->where('Email', $request->email)
-        ->where('MatKhau', $request->password)
-        ->first();
-
-    if ($user) {
-
-        session([
-            'user_id' => $user->TaiKhoanID,
-            'user_name' => $user->HoTen,
-            'vaitro' => $user->VaiTroID
-        ]);
-
-        // ADMIN
-        if($user->VaiTroID == 1)
-        {
-            return redirect()->route('admin.dashboard');
-        }
-
-        // KHÁCH HÀNG
-        
-        return redirect('/');
-    }
-
-    return back()->with(
-        'error',
-        'Sai email hoặc mật khẩu'
-    );
-});
-
-
+Route::post('/login', [AuthController::class, 'login']);
 
 
 
@@ -192,46 +140,8 @@ Route::get('/register', function () {
 })->name('register');
 
 
-Route::post('/register', function (Request $request) {
+Route::post('/register', [AuthController::class, 'register']);
 
-    $request->validate([
-        'name' => ['required', 'regex:/^[\pL\s]+$/u'],
-        'phone' => ['required', 'regex:/^[0-9]{10}$/'],
-        'email' => ['required', 'email', 'unique:taikhoan,Email'],
-        'password' => ['required', 'min:6'],
-        'NgaySinh' => ['required'],
-        'DiaChi' => ['required']
-    ]);
-
-    // lưu tài khoản
-    DB::table('taikhoan')->insert([
-
-        'VaiTroID' => 2,
-        'HoTen' => $request->name,
-        'Email' => $request->email,
-        'MatKhau' => $request->password,
-        'NgayTao' => now()
-
-    ]);
-
-    $taikhoanID = DB::getPdo()->lastInsertId();
-
-    // lưu khách hàng
-    DB::table('khachhang')->insert([
-
-        'TaiKhoanID' => $taikhoanID,
-        'HoTen' => $request->name,
-        'Email' => $request->email,
-        'SoDienThoai' => $request->phone,
-        'NgaySinh' => $request->NgaySinh,
-        'DiaChi' => $request->DiaChi,
-        'NgayTao' => now()
-
-    ]);
-
-    return redirect('/login')
-        ->with('success', 'Đăng ký thành công!');
-});
 
 
 /* ================= GIỎ HÀNG ================= */
@@ -631,13 +541,7 @@ Route::post('/admin/customer/update/{id}',
 
 /* ================= LOGOUT ================= */
 
-Route::get('/logout', function () {
-
-    session()->flush();
-
-    return redirect('/login');
-
-})->name('logout');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 /* ================= CHANGE PASSWORD ================= */
 

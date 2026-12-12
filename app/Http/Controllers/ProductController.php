@@ -30,6 +30,25 @@ class ProductController extends Controller
         return view('admin.product.product_index', compact('products', 'search', 'totalProducts'));
     }
 
+    public function getProductsByCategory(Request $request)
+    {
+        $category = $request->category ?? 'all';
+
+        $categories = DB::table('danhmucsanpham')->get();
+
+        $query = DB::table('sanpham')
+            ->where('TrangThai', 1);
+
+        if ($category != 'all') {
+
+            $query->where('DanhMucSanPhamID', $category);
+        }
+        
+        $products = $query->get();
+
+        return view('home', compact('products', 'categories', 'category'));
+    }
+
     public function create()
     {
         $categories = DB::table('danhmucsanpham')->get();
