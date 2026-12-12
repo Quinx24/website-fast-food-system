@@ -42,7 +42,7 @@ View::composer('*', function ($view) {
 
 /* ================= HOME ================= */
 
-Route::get('/', [ProductController::class, 'catalog']);
+Route::get('/', [ProductController::class, 'getProductsByCategory']);
 
 
 /* ================= PRODUCT DETAIL ================= */
