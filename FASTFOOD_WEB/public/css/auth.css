@@ -40,7 +40,7 @@
     color: orange;
 }
 
-.register-card button {
+.auth-button {
     margin-top: 15px;
     padding: 10px 30px;
     border: none;
@@ -52,10 +52,9 @@
     transition: 0.3s;
 }
 
-.register-card button:hover {
+.auth-button:hover {
     background: #ff8c00;
 }
-
 
 .auth-links {
     color: white; 
@@ -67,10 +66,27 @@
     text-decoration: none;
 }
 
-
 .error {
     color: red;
     font-size: 13px;
     margin: 5px 10px;
     text-align: left;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 48%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #777;
+    font-size: 14px;
+    padding: 5px;
 }

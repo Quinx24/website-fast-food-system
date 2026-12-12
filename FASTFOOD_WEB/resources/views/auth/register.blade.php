@@ -63,16 +63,23 @@
             @enderror
 
             <!-- MẬT KHẨU -->
-            <input
-                type="password"
-                name="password"
-                placeholder="Mật khẩu">
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Mật khẩu">
+
+                <button type="button" class="toggle-password" onclick="togglePassword()">
+                    <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
             @error('password')
             <p class="error">{{ $message }}</p>
             @enderror
 
             <!-- NÚT ĐĂNG KÝ -->
-            <button type="submit">
+            <button type="submit" class="auth-button">
                 Đăng ký
             </button>
 
@@ -83,3 +90,18 @@
 </div>
 
 @endsection
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        if (password.type === 'password') {
+            password.type = 'text';
+            eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            password.type = 'password';
+            eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+</script>
