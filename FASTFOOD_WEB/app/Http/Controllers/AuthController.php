@@ -9,6 +9,14 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
+        $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ], [
+            'required' => 'Vui lòng nhập đầy đủ thông tin.',
+            'email.email' => 'Vui lòng nhập đúng định dạng email.',
+        ]);
+
         $user = DB::table('taikhoan')
         ->where('Email', $request->email)
         ->where('MatKhau', $request->password)
@@ -34,7 +42,7 @@ class AuthController extends Controller
 
         return back()->with(
             'error',
-            'Sai email hoặc mật khẩu'
+            'Vui lòng kiểm tra lại email hoặc mật khẩu.'
         );
     }
 

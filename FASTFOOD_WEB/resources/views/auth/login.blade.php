@@ -28,12 +28,21 @@
             @csrf
 
             <!-- EMAIL -->
-            <input type="email" name="email" placeholder="Email" value="{{ old('email') }}">
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Email" 
+                value="{{ old('email') }}">
 
+            @error('email')
+            <p class="error">{{ $message }}</p>
+            @enderror
+            
             <!-- PASSWORD -->
             <div class="password-wrapper">
                 <input
                     type="password"
+                    id="password"
                     name="password"
                     placeholder="Mật khẩu">
 
@@ -41,6 +50,10 @@
                     <i id="eyeIcon" class="fa-solid fa-eye"></i>
                 </button>
             </div>
+                            
+            @error('password')
+                <p class="error">{{ $message }}</p>
+            @enderror
 
             <button type="submit" class="auth-button">
                 Đăng nhập
@@ -53,9 +66,22 @@
             </p>
 
         </form>
-
     </div>
-
 </div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        if (password.type === 'password') {
+            password.type = 'text';
+            eyeIcon.className = 'fa-solid fa-eye-slash';
+        } else {
+            password.type = 'password';
+            eyeIcon.className = 'fa-solid fa-eye';
+        }
+    }
+</script>
 
 @endsection

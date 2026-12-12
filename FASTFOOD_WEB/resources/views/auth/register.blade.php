@@ -19,6 +19,7 @@
                 name="name"
                 placeholder="Họ tên"
                 value="{{ old('name') }}">
+
             @error('name')
             <p class="error">{{ $message }}</p>
             @enderror
@@ -29,6 +30,7 @@
                 name="phone"
                 placeholder="Số điện thoại"
                 value="{{ old('phone') }}">
+
             @error('phone')
             <p class="error">{{ $message }}</p>
             @enderror
@@ -38,6 +40,7 @@
                 type="date"
                 name="NgaySinh"
                 value="{{ old('NgaySinh') }}">
+
             @error('NgaySinh')
             <p class="error">{{ $message }}</p>
             @enderror
@@ -48,6 +51,7 @@
                 name="DiaChi"
                 placeholder="Địa chỉ"
                 value="{{ old('DiaChi') }}">
+
             @error('DiaChi')
             <p class="error">{{ $message }}</p>
             @enderror
@@ -58,6 +62,7 @@
                 name="email"
                 placeholder="Email"
                 value="{{ old('email') }}">
+
             @error('email')
             <p class="error">{{ $message }}</p>
             @enderror
@@ -66,6 +71,7 @@
             <div class="password-wrapper">
                 <input
                     type="password"
+                    id="password"
                     name="password"
                     placeholder="Mật khẩu">
 
@@ -91,8 +97,6 @@
     </div>
 </div>
 
-@endsection
-
 <script>
     function togglePassword() {
         const password = document.getElementById('password');
@@ -100,10 +104,12 @@
 
         if (password.type === 'password') {
             password.type = 'text';
-            eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            eyeIcon.className = 'fa-solid fa-eye-slash';
         } else {
             password.type = 'password';
-            eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            eyeIcon.className = 'fa-solid fa-eye';
         }
     }
 </script>
+
+@endsection
