@@ -57,13 +57,23 @@
 }
 
 .auth-links {
-    color: white; 
-    margin-top: 25px;  
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #777;
 }
 
 .auth-links a {
-    color: white;   
+    color: #ff8c00;
+    font-weight: bold;
     text-decoration: none;
+    margin-left: 4px;
+    transition: 0.3s;
+}
+
+.auth-links a:hover {
+    color: #e67300;
+    text-decoration: underline;
 }
 
 .error {

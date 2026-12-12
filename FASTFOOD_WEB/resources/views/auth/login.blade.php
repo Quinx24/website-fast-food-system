@@ -48,9 +48,8 @@
 
             <!-- LINK -->
             <p class="auth-links">
-                <a href="#">Quên mật khẩu?</a> 
-                hoặc 
-                <a href="{{ route('register') }}">Đăng ký</a>
+                Bạn chưa có tài khoản?
+                <a href="{{ route('register') }}">Đăng ký ngay</a>
             </p>
 
         </form>
