@@ -62,6 +62,23 @@ class ProductController extends Controller
         return view('product_detail', compact('product', 'details'));
     }
 
+    public function searchProducts(Request $request)
+    {
+        $keyword = $request->keyword;
+
+        if (!$keyword) {
+            return redirect('/');
+        }
+
+        $products = DB::table('sanpham')
+            ->where('TenSanPham', 'like', '%' . $keyword . '%')
+            ->where('TrangThai', 1)
+            ->orderBy('SanPhamID', 'desc')
+            ->get();
+
+        return view('search', compact('products', 'keyword'));
+    }
+
     public function create()
     {
         $categories = DB::table('danhmucsanpham')->get();

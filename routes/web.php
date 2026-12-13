@@ -52,25 +52,7 @@ Route::get('/product/{id}', [ProductController::class, 'getProductById']);
 
 /* ================= SEARCH ================= */
 
-Route::get('/search', function (Request $request) {
-
-    $keyword = $request->keyword;
-
-    if (!$keyword) {
-        return redirect('/');
-    }
-
-    $products = DB::table('sanpham')
-        ->where('TenSanPham', 'like', '%' . $keyword . '%')
-        ->where('TrangThai', 1)
-        ->orderBy('SanPhamID', 'desc')
-        ->get();
-
-    return view('search', compact(
-        'products',
-        'keyword'
-    ));
-})->name('search');
+Route::get('/search', [ProductController::class, 'searchProducts'])->name('search');
 
 
 
