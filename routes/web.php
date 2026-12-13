@@ -47,21 +47,7 @@ Route::get('/', [ProductController::class, 'getProductsByCategory']);
 
 /* ================= PRODUCT DETAIL ================= */
 
-Route::get('/product/{id}', function ($id) {
-
-    $product = DB::table('sanpham')
-        ->where('SanPhamID', $id)
-        ->first();
-
-    $details = DB::table('chitietsanpham')
-        ->where('SanPhamID', $id)
-        ->get();
-
-    return view('product_detail', compact(
-        'product',
-        'details'
-    ));
-});
+Route::get('/product/{id}', [ProductController::class, 'getProductById']);
 
 
 /* ================= SEARCH ================= */

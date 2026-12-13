@@ -16,7 +16,6 @@ html, body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 30px;
-
 }
 
 
@@ -36,7 +35,7 @@ html, body {
     padding: 6px 10px;
     border-radius: 30px;
     width: 250px;
-    
+    margin-left: 10px;
 }
 
 .search-box input {
@@ -45,32 +44,18 @@ html, body {
     background: transparent;
     flex: 1;
     font-size: 14px;
-
+    color: #4a4a4a;
+    padding-left: 8px;
+    color: rgb(255, 194, 81);;
 }
-
-
-.search-box input {
-    font-family: Lobster, cursive;
-    color: orange;
-}
-
-
 
 .search-box input::placeholder {
-    font-family: Lobster, cursive;
-    color: orange;
-}
-
-
-.search-box input::placeholder {
-    color: orange;
-    font-family: 'Lobster';
-    font-size: 17px;
+    color: #b5b5b5;
 }
 
 
 .search-icon {
-    width: 30px;
+    width: 24px;
 }
 
 /* HEADER RIGHT */

@@ -10,7 +10,7 @@
         <!-- SEARCH -->
         <form action="{{ route('search') }}" method="GET">
             <div class="search-box">
-                <input type="text" name="keyword" placeholder="Search...">
+                <input type="text" name="keyword" placeholder="Tìm kiếm...">
 
                 <button type="submit" style="background:none;border:none;padding:0;">
                     <img src="{{ asset('images/search_icon.png') }}" class="search-icon">

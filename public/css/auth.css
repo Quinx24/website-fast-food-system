@@ -29,14 +29,15 @@
     border-radius: 25px;
     border: none;
     outline: none;
-    background: #fdf6ec;
+    background: #fafafa;
     box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-    color: #ff8c00;
+    color: rgb(255, 194, 81);
+    font-size: 15px;
 }
 
 .register-card input::placeholder {
-    font-size: 14px;
-    color: #bbbbbb;
+    font-size: 15px;
+    color: rgb(255, 194, 81);
 }
 
 .auth-button {

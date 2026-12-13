@@ -49,6 +49,19 @@ class ProductController extends Controller
         return view('home', compact('products', 'categories', 'category'));
     }
 
+    public function getProductById($id)
+    {
+        $product = DB::table('sanpham')
+            ->where('SanPhamID', $id)
+            ->first();
+
+        $details = DB::table('chitietsanpham')
+            ->where('SanPhamID', $id)
+            ->get();
+
+        return view('product_detail', compact('product', 'details'));
+    }
+
     public function create()
     {
         $categories = DB::table('danhmucsanpham')->get();
