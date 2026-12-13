@@ -55,7 +55,7 @@ Route::get('/product/{id}', [ProductController::class, 'getProductById']);
 Route::get('/search', [ProductController::class, 'searchProducts'])->name('search');
 
 
-
+/* ================= ABOUT ================= */
 Route::get('/about', function () {
     return view('about');
 });
@@ -70,7 +70,6 @@ Route::get('/login', function () {
 
 
 Route::post('/login', [AuthController::class, 'login']);
-
 
 
 /* ================= ADMIN DASHBOARD ================= */
