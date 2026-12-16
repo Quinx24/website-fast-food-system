@@ -106,43 +106,15 @@
 @endsection
 
 <script>
-let max = 10;
+    function changeQty(change) {
+        let input = document.getElementById('qtyInput');
+        let value = parseInt(input.value) || 1;
 
-function tang() {
-    let qty = document.getElementById('qty');
-    let input = document.getElementById('qtyInput');
+        value += change;
 
-    let value = parseInt(qty.innerText);
+        if (value < 1) value = 1;
+        if (value > 10) value = 10;
 
-    if (value < max) {
-        value++;
-        qty.innerText = value;
         input.value = value;
     }
-}
-
-function giam() {
-    let qty = document.getElementById('qty');
-    let input = document.getElementById('qtyInput');
-
-    let value = parseInt(qty.innerText);
-
-    if (value > 1) {
-        value--;
-        qty.innerText = value;
-        input.value = value;
-    }
-}
-
-function changeQty(change) {
-    let input = document.getElementById('qtyInput');
-    let value = parseInt(input.value) || 1;
-
-    value += change;
-
-    if (value < 1) value = 1;
-    if (value > 10) value = 10;
-
-    input.value = value;
-}
 </script>
