@@ -113,7 +113,7 @@ Route::post('/register', [AuthController::class, 'register']);
 
 /* ================= GIỎ HÀNG ================= */
 
-Route::post('/gio-hang/them', [CartController::class, 'them']);
+Route::post('/gio-hang/them', [CartController::class, 'addToCart']);
 
 Route::get('/cart', [CartController::class, 'index']);
 

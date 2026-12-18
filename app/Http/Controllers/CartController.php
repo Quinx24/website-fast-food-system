@@ -52,7 +52,7 @@ class CartController extends Controller
         return redirect('/cart');
     }
 
-    public function them(Request $request)
+    public function addToCart(Request $request)
     {
         $khachHang = DB::table('khachhang')
             ->where('TaiKhoanID', session('user_id'))
@@ -75,17 +75,17 @@ class CartController extends Controller
             $gioHangID = $gioHang->GioHangID;
         }
 
-        $ctsp = DB::table('chitietsanpham')
+        $chiTietSanPham = DB::table('chitietsanpham')
             ->where('SanPhamID', $request->SanPhamID)
             ->first();
 
-        if (!$ctsp) {
+        if (!$chiTietSanPham) {
             return redirect()->back()->with('error', 'Không tìm thấy chi tiết sản phẩm');
         }
 
         $exist = DB::table('giohangchitiet')
             ->where('GioHangID', $gioHangID)
-            ->where('ChiTietSanPhamID', $ctsp->ChiTietSanPhamID)
+            ->where('ChiTietSanPhamID', $chiTietSanPham->ChiTietSanPhamID)
             ->first();
 
         if ($exist) {
@@ -97,14 +97,15 @@ class CartController extends Controller
         } else {
             DB::table('giohangchitiet')->insert([
                 'GioHangID' => $gioHangID,
-                'ChiTietSanPhamID' => $ctsp->ChiTietSanPhamID,
+                'ChiTietSanPhamID' => $chiTietSanPham->ChiTietSanPhamID,
                 'SoLuong' => $request->SoLuong,
-                'DonGia' => $ctsp->Gia
+                'ThanhTien' => $request->SoLuong * $chiTietSanPham->Gia
             ]);
         }
 
         return redirect('/cart');
     }
+
     public function update(Request $request)
     {
         $soLuong = max(1, min(10, $request->SoLuong));
