@@ -60,16 +60,14 @@ class CartController extends Controller
 
         $khachHangID = $khachHang->KhachHangID;
 
-        // 1. tìm giỏ hàng
         $gioHang = DB::table('giohang')
             ->where('KhachHangID', $khachHangID)
             ->first();
 
-        // 2. nếu chưa có → tạo
         if (!$gioHang) {
             DB::table('giohang')->insert([
                 'KhachHangID' => $khachHangID,
-                'TrangThai' => 'Mới'
+                'NgayTao' => now()
             ]);
 
             $gioHangID = DB::getPdo()->lastInsertId();
@@ -77,8 +75,6 @@ class CartController extends Controller
             $gioHangID = $gioHang->GioHangID;
         }
 
-
-        // 3. kiểm tra đã có trong giỏ chưa
         $ctsp = DB::table('chitietsanpham')
             ->where('SanPhamID', $request->SanPhamID)
             ->first();
