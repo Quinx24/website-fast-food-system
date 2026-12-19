@@ -35,6 +35,7 @@ class CartController extends Controller
             ->where('giohangchitiet.GioHangID', $gioHang->GioHangID)
             ->select(
                 'giohangchitiet.*',
+                'sanpham.GiaSanPham',
                 'sanpham.TenSanPham',
                 'sanpham.DuongDanAnh'
             )

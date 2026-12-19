@@ -31,7 +31,7 @@ View::composer('*', function ($view) {
 
                 $count = DB::table('giohangchitiet')
                     ->where('GioHangID', $gioHang->GioHangID)
-                    ->sum('SoLuong');
+                    ->count('GioHangChiTietID');
             }
         }
     }
@@ -563,20 +563,10 @@ Route::post('/change-password', function (Illuminate\Http\Request $request) {
         ->with('success', 'Đổi mật khẩu thành công');
 });
 
-
-
-
-
-
-
 /* ================= ORDER: HISTORY + TRACKING ================= */
-
 Route::get('/orders-history', [OrderController::class, 'history'])->name('orders.history.index');
-
 Route::get('/orders-history/{id}', [OrderController::class, 'orderHistory'])->name('orders.history.show');
-
 Route::get('/orders-tracking', [OrderController::class, 'tracking'])->name('orders.tracking.index');
-
 Route::get('/orders-tracking/{id}', [OrderController::class, 'orderTracking'])->name('orders.tracking.show');
 
 /* ================= ADMIN: DANH MỤC SẢN PHẨM ================= */

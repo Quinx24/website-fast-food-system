@@ -31,7 +31,7 @@
             <div class="ms-4">
                 <h5 style="font-weight:600;">{{ $item->TenSanPham }}</h5>
                 <p style="color:#555; margin-bottom:10px;">
-                    Giá: {{ number_format($item->DonGia) }} VNĐ
+                    Giá: {{ number_format($item->GiaSanPham) }} VNĐ
                 </p>
 
                 <form action="/cart/update" method="POST" class="form-update" style="display:inline;">
@@ -102,7 +102,7 @@
                 </button>
             </form>
             <p style="font-weight:600;">
-                Thành tiền: {{ number_format($item->SoLuong * $item->DonGia) }} VNĐ
+                Thành tiền: {{ number_format($item->ThanhTien) }} VNĐ
             </p>
 
         </div>
@@ -132,27 +132,10 @@
 
         @else
         @php
-        $tong = 0;
+        $tong = $items->sum('ThanhTien');
         @endphp
-
-        @foreach($items as $item)
-        @php
-        $tong += $item->SoLuong * $item->DonGia;
-        @endphp
-        @endforeach
-
-        @php
-        $tong = $items->sum(function($item){
-        return $item->SoLuong * $item->DonGia;
-        });
-
-        $tongSoLuong = $items->sum('SoLuong');
-        @endphp
+        
         <div class="text-end me-4 mb-4">
-
-            <h5 style="margin-bottom:5px; color:#555;">
-                Tổng số lượng: {{ $tongSoLuong }}
-            </h5>
 
             <h4 style="font-weight:600;">
                 Tổng hóa đơn: {{ number_format($tong) }} VNĐ
